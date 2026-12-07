@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#f4f0e6">
+<title>School Jumps</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='17' r='12' fill='%238f8c86'/%3E%3Ccircle cx='7' cy='7' r='5' fill='%238f8c86'/%3E%3Ccircle cx='25' cy='7' r='5' fill='%238f8c86'/%3E%3Crect x='7' y='13' width='18' height='8' rx='4' fill='%23f7d9c7'/%3E%3Ccircle cx='12' cy='17' r='2.6' fill='%23241a14'/%3E%3Ccircle cx='20' cy='17' r='2.6' fill='%23241a14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div id="score" class="hidden">0</div>
+    <div id="bestChip" class="hidden">Рекорд: 0</div>
+    <div id="coinChip"><span class="coin-ico"></span><span id="coinCount">0</span></div>
+    <button id="muteBtn" class="icon-btn" type="button" aria-label="Выключить звук">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6.5 8.7H3.5v6.6h3L11 19z" fill="currentColor" stroke="none"/>
+        <path id="soundWaves" d="M15 8.7a4.6 4.6 0 0 1 0 6.6M17.7 6a8.3 8.3 0 0 1 0 12"/>
+        <line id="muteLine" x1="4" y1="4" x2="20" y2="20"/>
+      </svg>
+    </button>
+  </div>
+
+  <div id="startScreen" class="screen">
+    <button id="shopBtn" class="shop-pill" type="button">Магазин</button>
+    <div class="title-wrap">
+      <h1 class="title">SCHOOL<span>JUMPS</span></h1>
+      <p class="subtitle">Прыгай выше и не падай!</p>
+    </div>
+    <div class="start-actions">
+      <button id="playBtn" class="btn" type="button">Играть</button>
+      <p class="hint">← → или A D — движение<br>На телефоне — держи палец слева или справа</p>
+      <p class="menu-best" id="menuBest"></p>
+    </div>
+  </div>
+
+  <div id="overScreen" class="screen hidden">
+    <div class="card">
+      <h2>Ой!</h2>
+      <p class="result">Счёт: <b id="finalScore">0</b></p>
+      <p class="coins-line">Монеты за забег: <b id="finalCoins">0</b></p>
+      <p class="total-line">Всего монет: <b id="finalTotal">0</b></p>
+      <p class="best-line" id="bestLine">Рекорд: 0</p>
+      <p class="unlock-line hidden" id="unlockLine">Открыт персонаж «Руслан»!</p>
+      <button id="retryBtn" class="btn" type="button">Ещё раз</button>
+      <button id="overMenuBtn" class="btn ghost" type="button">В меню</button>
+    </div>
+  </div>
+
+  <div id="shopScreen" class="screen hidden">
+    <div class="shop-card">
+      <h2>Магазин</h2>
+      <div class="shop-balance"><span class="coin-ico"></span><span id="shopCoins">0</span></div>
+      <div class="shop-grid">
+        <div class="char-card" id="cardDima">
+          <canvas id="previewDima" class="char-preview" width="176" height="220"></canvas>
+          <div class="char-name">Дима</div>
+          <div class="char-mult">Очки ×1</div>
+          <button id="btnDima" class="char-btn" type="button"></button>
+        </div>
+        <div class="char-card" id="cardKsusha">
+          <canvas id="previewKsusha" class="char-preview" width="176" height="220"></canvas>
+          <div class="char-name">Ксюша</div>
+          <div class="char-mult">Очки ×2</div>
+          <button id="btnKsusha" class="char-btn" type="button"></button>
+        </div>
+        <div class="char-card" id="cardRuslan">
+          <canvas id="previewRuslan" class="char-preview" width="176" height="220"></canvas>
+          <div class="char-name">Руслан</div>
+          <div class="char-mult">Очки ×10</div>
+          <button id="btnRuslan" class="char-btn" type="button"></button>
+        </div>
+      </div>
+      <button id="shopCloseBtn" class="btn small" type="button">Назад</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
